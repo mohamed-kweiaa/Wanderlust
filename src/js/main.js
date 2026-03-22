@@ -247,6 +247,31 @@ countryInfoContainer.addEventListener("click", async (e) => {
   }
 });
 
+// ! Mobile Menu Toggle
+const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.getElementById("sidebar-overlay");
+
+if (mobileMenuBtn && sidebar && sidebarOverlay) {
+  mobileMenuBtn.addEventListener("click", () => {
+    sidebar.classList.add("open");
+    sidebarOverlay.classList.remove("hidden");
+    
+    setTimeout(() => {
+        sidebarOverlay.classList.add("active");
+    }, 10);
+  });
+
+  sidebarOverlay.addEventListener("click", () => {
+    sidebar.classList.remove("open");
+    sidebarOverlay.classList.remove("active");
+    
+    setTimeout(() => {
+        sidebarOverlay.classList.add("hidden");
+    }, 300);
+  });
+}
+
 // ! Sidebar Navigation
 const sidebarLinks = document.querySelectorAll(".nav-item");
 const sections = document.querySelectorAll(".view");
@@ -274,6 +299,15 @@ sidebarLinks.forEach((link) => {
     if (pageTitle) {
       const titleText = link.querySelector("span")?.innerText || "Dashboard";
       pageTitle.innerText = titleText;
+    }
+    
+    // Close sidebar on mobile after clicking a link
+    if (sidebar && sidebarOverlay && sidebar.classList.contains("open")) {
+      sidebar.classList.remove("open");
+      sidebarOverlay.classList.remove("active");
+      setTimeout(() => {
+          sidebarOverlay.classList.add("hidden");
+      }, 300);
     }
   });
 });
